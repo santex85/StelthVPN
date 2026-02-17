@@ -35,6 +35,14 @@ def start_scheduler():
         replace_existing=True,
     )
     
+    # Cleanup old orders (retention) daily at 3:15 AM
+    scheduler.add_job(
+        cleanup.cleanup_old_orders,
+        CronTrigger(hour=3, minute=15),  # Daily at 3:15 AM
+        id="cleanup_old_orders",
+        replace_existing=True,
+    )
+    
     scheduler.start()
     logger.info("Scheduler started")
 

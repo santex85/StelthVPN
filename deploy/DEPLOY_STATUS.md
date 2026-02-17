@@ -44,7 +44,17 @@ marzban restart
 marzban logs   # проверить, что Xray стартовал без ошибок
 ```
 
-### 4. Nginx (обновить конфиги с репозитория)
+### 4. Уровень логов Xray (анонимность)
+
+В `.env` Marzban (например `/opt/marzban/.env`) выставить:
+
+```ini
+XRAY_LOG_LEVEL=warning
+```
+
+Так IP и детальные события не пишутся в логи. После изменения перезапустить Marzban при необходимости: `marzban restart`.
+
+### 5. Nginx (обновить конфиги с репозитория)
 
 ```bash
 # Скопировать конфиги из репо в /etc/nginx/sites-available/
@@ -134,6 +144,28 @@ curl -s -X POST "http://127.0.0.1:8000/api/admin/token" \
 2. После оплаты webhook создаёт подписку в Marzban (пользователь с VLESS + inbound VLESS_REALITY).
 3. «Мой профиль» — ссылка на подписку (VLESS-Reality). Импорт в v2rayNG / V2Box.
 4. Проверка IP на 2ip.ru — должен быть IP сервера.
+
+---
+
+## Git: пуш с сервера
+
+Код на сервере лежит в `/root/stealthvpn` (в т.ч. `.git`). Чтобы пушить с сервера в свой репозиторий и держать базу актуальной:
+
+```bash
+ssh root@167.71.74.220
+cd /root/stealthvpn
+# Один раз добавить remote (подставьте свой URL):
+git remote add origin https://github.com/USER/VPN.git
+# или: git remote add origin git@github.com:USER/VPN.git
+git push -u origin main
+```
+
+Дальше после правок на сервере или после rsync с локальной машины:
+
+```bash
+cd /root/stealthvpn && git add -A && git status
+# при необходимости: git commit -am "описание" && git push
+```
 
 ---
 

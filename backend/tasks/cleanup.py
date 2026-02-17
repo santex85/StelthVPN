@@ -1,9 +1,9 @@
 """Cleanup tasks."""
 from datetime import datetime, timedelta
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, delete
 from backend.core.database import AsyncSessionLocal
-from backend.models import Subscription
+from backend.models import Subscription, Order
 from backend.services.marzban import get_marzban_client
 from backend.models import Server
 from backend.core.config import settings
@@ -69,4 +69,18 @@ async def cleanup_old_subscriptions():
             logger.error(f"Error cleaning up old subscriptions: {e}", exc_info=True)
             await db.rollback()
 
+
+async def cleanup_old_orders():
+    """Delete orders older than orders_cleanup_days (retention policy)."""
+    async with AsyncSessionLocal() as db:
+        try:
+            cutoff_date = datetime.utcnow() - timedelta(days=settings.orders_cleanup_days)
+            result = await db.execute(delete(Order).where(Order.created_at < cutoff_date))
+            deleted_count = result.rowcount
+            await db.commit()
+            if deleted_count:
+                logger.info(f"Cleaned up {deleted_count} old orders")
+        except Exception as e:
+            logger.error(f"Error cleaning up old orders: {e}", exc_info=True)
+            await db.rollback()
 

@@ -47,16 +47,14 @@ class UserMiddleware(BaseMiddleware):
         db_user = result.scalar_one_or_none()
         
         if not db_user:
-            # Create new user
+            # Create new user (no first_name/last_name for anonymity)
             db_user = UserModel(
                 telegram_id=user.id,
                 username=user.username,
-                first_name=user.first_name,
-                last_name=user.last_name,
             )
             db.add(db_user)
             await db.commit()
-            logger.info(f"Created new user: {user.id}")
+            logger.info("New user registered")
         
         data["db_user"] = db_user
         return await handler(event, data)

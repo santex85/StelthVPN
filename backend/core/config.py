@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     # Subscription settings
     subscription_cleanup_days: int = Field(default=7)
     notification_days_before_expiry: str = Field(default="3,1")
+    orders_cleanup_days: int = Field(default=30)  # Delete orders older than N days (retention)
     
     # Webhook base URL (for Cryptomus callbacks)
     webhook_base_url: str = Field(default="")

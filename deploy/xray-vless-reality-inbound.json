@@ -1,0 +1,35 @@
+{
+  "tag": "VLESS_REALITY",
+  "port": 443,
+  "protocol": "vless",
+  "settings": {
+    "clients": [],
+    "decryption": "none",
+    "fallbacks": []
+  },
+  "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+      "show": false,
+      "dest": "www.microsoft.com:443",
+      "xver": 0,
+      "serverNames": ["www.microsoft.com", "learn.microsoft.com"],
+      "privateKey": "ПОДСТАВИТЬ_PRIVATE_KEY_ИЗ_x25519",
+      "shortIds": [
+        "16",
+        "1688",
+        "168888",
+        "16888888",
+        "1688888888",
+        "168888888888",
+        "16888888888888",
+        "1688888888888888"
+      ]
+    }
+  },
+  "sniffing": {
+    "enabled": true,
+    "destOverride": ["http", "tls", "quic"]
+  }
+}

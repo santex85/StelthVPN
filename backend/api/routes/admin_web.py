@@ -158,8 +158,6 @@ async def get_users(
     return [
         {
             "telegram_id": user.telegram_id,
-            "username": user.username,
-            "first_name": user.first_name,
             "is_active": user.is_active,
             "is_banned": user.is_banned,
             "created_at": user.created_at.isoformat() if user.created_at else None,

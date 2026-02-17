@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # Application
     environment: str = Field(default="development")
     api_port: int = Field(default=8000)
-    log_level: str = Field(default="INFO")
+    log_level: str = Field(default="WARNING")  # Stealth: reduce log verbosity
     
     # Subscription settings
     subscription_cleanup_days: int = Field(default=7)

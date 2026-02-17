@@ -134,8 +134,6 @@ async def cmd_admin_user(message: Message, db: AsyncSession, db_user):
     
     text = (
         f"👤 Пользователь {user_id}\n\n"
-        f"Имя: {user.first_name or 'Не указано'}\n"
-        f"Username: @{user.username or 'Не указан'}\n"
         f"Статус: {'✅ Активен' if user.is_active else '❌ Неактивен'}\n"
         f"Забанен: {'Да' if user.is_banned else 'Нет'}\n"
         f"Регистрация: {user.created_at.strftime('%d.%m.%Y %H:%M') if user.created_at else 'N/A'}\n\n"
